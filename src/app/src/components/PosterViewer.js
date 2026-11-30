@@ -17,37 +17,41 @@ function PosterViewer({ posterUrl, onBack }) {
 
   return (
     <div className="poster-viewer-container">
-      {!imageLoaded && !imageError && (
-        <div className="loading-spinner">
-          <div className="spinner"></div>
-          <p>Loading poster...</p>
-        </div>
-      )}
+      <div className="poster-stage">
+        {!imageLoaded && !imageError && (
+          <div className="loading-spinner" role="status">
+            <div className="spinner" aria-hidden="true"></div>
+            <p>Loading poster...</p>
+          </div>
+        )}
 
-      {imageError && (
-        <div className="error-message">
-          <p>⚠️ Failed to load poster</p>
-          <p className="error-detail">URL: {posterUrl}</p>
-        </div>
-      )}
+        {imageError && (
+          <div className="filmster-error poster-error" role="alert">
+            <p>Failed to load poster</p>
+            <p className="error-detail">URL: {posterUrl}</p>
+          </div>
+        )}
 
-      <div className={`poster-wrapper-fullscreen ${imageLoaded ? 'loaded' : ''}`}>
-        <img
-          src={posterUrl}
-          alt="Movie Poster"
-          className="poster-image-fullscreen"
-          onLoad={handleImageLoad}
-          onError={handleImageError}
-        />
+        <div className={`poster-wrapper-fullscreen ${imageLoaded ? 'loaded' : ''}`}>
+          <img
+            src={posterUrl}
+            alt="Movie Poster"
+            className="poster-image-fullscreen"
+            onLoad={handleImageLoad}
+            onError={handleImageError}
+          />
+        </div>
       </div>
 
       <div className="viewer-controls-bottom">
-        <button 
-          className="btn btn-back-simple"
+        <button
+          type="button"
+          className="btn btn-primary"
           onClick={onBack}
         >
           Scan Another Card
         </button>
+        <dk-home-lemur placement="inline" />
       </div>
     </div>
   );

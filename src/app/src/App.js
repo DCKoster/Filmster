@@ -19,10 +19,10 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className={`App ${scanning ? 'App--scanner' : 'App--poster'}`}>
       {scanning && (
         <header className="App-header">
-          <h1>🎬 Filmster</h1>
+          <h1>Filmster</h1>
           <p>Movie Poster Guessing Game</p>
         </header>
       )}
@@ -41,6 +41,7 @@ function App() {
       {scanning && (
         <footer className="App-footer">
           <p>Scan a card's QR code to reveal the movie poster</p>
+          <dk-home-lemur placement="inline" />
         </footer>
       )}
     </div>

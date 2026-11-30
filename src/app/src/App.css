@@ -1,64 +1,87 @@
 .App {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: white;
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
+.App--scanner {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background:
+    radial-gradient(ellipse at 50% 0, #73453259, transparent 58%),
+    linear-gradient(110deg, #2c1c24, var(--charcoal) 32% 68%, #2c1c24);
+}
+
 .App-header {
-  background: rgba(0, 0, 0, 0.3);
-  padding: 20px;
+  padding: calc(13px + env(safe-area-inset-top, 0px)) var(--gutter) 12px;
+  border-block-end: 1px solid var(--line);
   text-align: center;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .App-header h1 {
-  font-size: 2.5rem;
   margin: 0;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
   font-weight: 700;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: .1em;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 .App-header p {
-  margin: 10px 0 0 0;
-  font-size: 1.1rem;
-  opacity: 0.9;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: .875rem;
 }
 
 .App-main {
-  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.App--scanner .App-main {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  max-width: 800px;
-  margin: 0 auto;
-  width: 100%;
+  overflow: auto;
+  padding: clamp(12px, 3vh, 26px)
+    max(var(--gutter), env(safe-area-inset-right, 0px))
+    clamp(12px, 3vh, 26px)
+    max(var(--gutter), env(safe-area-inset-left, 0px));
 }
 
 .App-footer {
-  background: rgba(0, 0, 0, 0.3);
-  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px max(var(--gutter), env(safe-area-inset-right, 0px))
+    calc(4px + env(safe-area-inset-bottom, 0px))
+    max(var(--gutter), env(safe-area-inset-left, 0px));
+  border-block-start: 1px solid var(--line);
+  background: #21191d;
+  color: var(--muted);
+  font-size: .85rem;
   text-align: center;
-  backdrop-filter: blur(10px);
-  font-size: 0.9rem;
-  opacity: 0.8;
 }
 
-@media (max-width: 768px) {
-  .App-header h1 {
-    font-size: 2rem;
+.App-footer p {
+  margin: 0;
+}
+
+.App dk-home-lemur {
+  --dk-lemur-size: 48px;
+  --dk-lemur-active-scale: 1;
+  --dk-lemur-focus-ring: var(--family-olive);
+  flex: none;
+}
+
+@media (max-height: 680px) {
+  .App-header {
+    padding-block: calc(8px + env(safe-area-inset-top, 0px)) 8px;
   }
-  
-  .App-header p {
-    font-size: 0.95rem;
-  }
-  
-  .App-main {
-    padding: 15px;
+
+  .App--scanner .App-main {
+    padding-block: 8px;
   }
 }

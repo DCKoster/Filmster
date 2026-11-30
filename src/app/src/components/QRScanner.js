@@ -98,11 +98,11 @@ function QRScanner({ onScan }) {
   return (
     <div className="qr-scanner-container">
       <div className="scanner-card">
-        <h2>📷 Scan QR Code</h2>
+        <h2>Scan QR Code</h2>
         
         {error && (
-          <div className="error-message">
-            <p>⚠️ {error}</p>
+          <div className="filmster-error" role="alert">
+            <p>{error}</p>
           </div>
         )}
 
@@ -110,7 +110,8 @@ function QRScanner({ onScan }) {
 
         <div className="scanner-controls">
           {!isScanning ? (
-            <button 
+            <button
+              type="button"
               className="btn btn-primary"
               onClick={startScanning}
               disabled={!selectedCamera}
@@ -118,7 +119,8 @@ function QRScanner({ onScan }) {
               Start Scanning
             </button>
           ) : (
-            <button 
+            <button
+              type="button"
               className="btn btn-secondary"
               onClick={stopScanning}
             >

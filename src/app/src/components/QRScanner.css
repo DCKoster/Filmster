@@ -1,143 +1,113 @@
 .qr-scanner-container {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
+  flex: none;
+  inline-size: min(100%, 38rem);
+  margin: auto;
 }
 
 .scanner-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  color: #333;
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 2vh, 16px);
+  padding: clamp(12px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-block-start-color: #ac764a;
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--velvet), #221d21 68%);
+  box-shadow: 0 18px 44px #0006;
+  text-align: center;
 }
 
 .scanner-card h2 {
-  margin: 0 0 20px 0;
-  text-align: center;
-  font-size: 1.8rem;
-  color: #667eea;
+  margin: 0;
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  line-height: 1.2;
 }
 
 .qr-reader {
-  width: 100%;
-  max-width: 500px;
-  margin: 20px auto;
-  border-radius: 10px;
+  position: relative;
+  inline-size: min(100%, 24rem);
   overflow: hidden;
-  background: #000;
-  min-height: 300px;
+  border: 1px solid #9f784f;
+  border-radius: 8px;
+  background: #0e0d10;
+  box-shadow: 0 0 0 4px #110f13;
 }
 
-.error-message {
-  background: #fee;
-  border: 2px solid #fcc;
-  border-radius: 10px;
-  padding: 15px;
-  margin: 15px 0;
-  color: #c33;
-  text-align: center;
+.qr-reader:empty {
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(120px, 34vh, 240px);
+  background:
+    radial-gradient(ellipse at 50% 0, #3b2925, transparent 72%),
+    #0e0d10;
 }
 
-.error-message p {
-  margin: 0;
-  font-weight: 500;
+.qr-reader:empty::before {
+  --corner: linear-gradient(var(--amber), var(--amber));
+  inline-size: min(22%, 68px);
+  aspect-ratio: 1;
+  background:
+    var(--corner) top left / 15px 2px,
+    var(--corner) top left / 2px 15px,
+    var(--corner) top right / 15px 2px,
+    var(--corner) top right / 2px 15px,
+    var(--corner) bottom left / 15px 2px,
+    var(--corner) bottom left / 2px 15px,
+    var(--corner) bottom right / 15px 2px,
+    var(--corner) bottom right / 2px 15px;
+  background-repeat: no-repeat;
+  content: "";
 }
 
 .scanner-controls {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.btn {
-  padding: 15px 40px;
-  font-size: 1.1rem;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.btn-secondary {
-  background: #6c757d;
-  color: white;
+  max-inline-size: 100%;
 }
 
 .camera-selector {
-  margin: 20px 0;
-  text-align: center;
+  display: grid;
+  gap: 5px;
+  inline-size: min(100%, 24rem);
 }
 
 .camera-selector label {
-  display: block;
-  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: .875rem;
   font-weight: 600;
-  color: #555;
 }
 
 .camera-selector select {
-  padding: 10px 15px;
-  border-radius: 10px;
-  border: 2px solid #ddd;
-  font-size: 1rem;
-  background: white;
-  color: #333;
-  cursor: pointer;
-  min-width: 200px;
+  min-block-size: 44px;
+  inline-size: 100%;
+  padding: 6px 10px;
+  border: 1px solid #9a7564;
+  border-radius: 8px;
+  background: #191619;
+  color: var(--cream);
 }
 
 .scanner-instructions {
-  margin-top: 20px;
-  text-align: center;
-  color: #666;
+  color: var(--muted);
+  font-size: .9rem;
 }
 
 .scanner-instructions p {
-  margin: 8px 0;
-  font-size: 0.95rem;
+  margin: 0;
 }
 
 .scanner-instructions .note {
-  font-size: 0.85rem;
-  font-style: italic;
-  opacity: 0.8;
+  margin-block-start: 4px;
+  font-size: .8rem;
 }
 
-@media (max-width: 768px) {
+@media (max-height: 680px) {
   .scanner-card {
-    padding: 20px;
+    gap: 10px;
+    padding-block: 11px;
   }
-  
-  .scanner-card h2 {
-    font-size: 1.5rem;
-  }
-  
-  .btn {
-    padding: 12px 30px;
-    font-size: 1rem;
+
+  .qr-reader:empty {
+    min-block-size: clamp(100px, 28vh, 190px);
   }
 }
